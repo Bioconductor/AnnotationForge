@@ -44,6 +44,17 @@ test_.generateOrgDbName <- function(){
     checkTrue(dbName=="org.Tguttata.eg")
 }
 
+test_.isSingleStringOrNull <- function(){
+    ## NULL is the intended default for arguments validated with this
+    ## helper (e.g. 'NCBIFilesDir'); it must be accepted.
+    ## See https://github.com/Bioconductor/AnnotationForge/issues/58
+    checkTrue(AnnotationForge:::.isSingleStringOrNull(NULL))
+    checkTrue(AnnotationForge:::.isSingleStringOrNull("foo"))
+    checkTrue(!AnnotationForge:::.isSingleStringOrNull(character(0)))
+    checkTrue(!AnnotationForge:::.isSingleStringOrNull(c("foo", "bar")))
+    checkTrue(!AnnotationForge:::.isSingleStringOrNull(1L))
+}
+
 test_addOntologyData <- function(){
     goData <- data[[goTable]]
     res <- AnnotationForge:::.addOntologyData(goData)

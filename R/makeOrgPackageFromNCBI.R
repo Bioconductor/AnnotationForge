@@ -807,8 +807,13 @@ makeOrgDbFromNCBI <-
 .isSingleStringOrNull <-
     function(x)
 {
-    (is.atomic(x) && length(x) == 1L && is.character(x)) ||
-    (is.atomic(x) && length(x) == 0L && is.null(x))
+    ## 'is.atomic(x) && ... && is.null(x)' used to work as a way to test
+    ## for NULL, back when is.atomic(NULL) was TRUE. It no longer is (see
+    ## https://github.com/Bioconductor/AnnotationForge/issues/58), so
+    ## 'x' being NULL -- the intended default for the arguments that use
+    ## this helper (e.g. 'NCBIFilesDir') -- was being rejected. Test for
+    ## NULL directly instead.
+    is.null(x) || (is.atomic(x) && length(x) == 1L && is.character(x))
 }
 
 ## OLDER function to make the package:
